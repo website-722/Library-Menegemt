@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awais Project | Library Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="notif-sound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+    <header class="top-header">
+        <div class="brand"><h1>Library Management <span style="color:var(--primary)">System</span></h1></div>
+        <nav id="main-nav" style="display: none;">
+            <button onclick="showSection('dashboard')" class="nav-btn">📊 Dashbord</button>
+            <button onclick="showSection('students')" class="nav-btn">👤 Students</button>
+            <button onclick="showSection('inventory')" class="nav-btn">📦 Books</button>
+            <button onclick="showSection('transactions')" class="nav-btn">📤 Issue/Return</button>
+            <button onclick="showSection('history-section')" class="nav-btn">📄 Report</button>
+            <button onclick="logout()" style="color:#f87171; background:none; border:none; cursor:pointer; font-weight:bold; margin-left:15px;">Logout</button>
+        </nav>
+    </header>
+
+    <div id="login-section" style="display: flex; justify-content: center; align-items: center; height: 80vh;">
+        <div class="glass-card" style="width: 350px; text-align: center;">
+            <h2>Admin Login</h2>
+            <input type="text" id="username" placeholder="Username ">
+            <input type="password" id="password" placeholder="Password ">
+            <button class="primary-btn" onclick="checkLogin()">Login</button>
+        </div>
+    </div>
+
+    <div id="app-container" style="display: none; padding: 20px;">
+
+<section id="dashboard" class="page-view">
+    <div class="stats-row">
+        <div class="stat-card blue">
+            <h3>Total Books</h3>
+            <p id="count-books" style="font-size:1.8rem">0</p>
+        </div>
+        <div class="stat-card orange">
+            <h3>Issued</h3>
+            <p id="count-issued" style="font-size:1.8rem">0</p>
+        </div>
+        <div class="stat-card green">
+            <h3>Students</h3>
+            <p id="count-students" style="font-size:1.8rem">0</p>
+        </div>
+    </div>
+    <div class="stats-row" style="margin-top: 20px;">
+        <div class="stat-card red" style="background: linear-gradient(135deg, #ff4b2b, #ff416c); color: white;">
+            <h3>Total Fine</h3>
+            <p id="total-fine" style="font-size:1.8rem">₹ 0</p>
+        </div>
+        <div class="stat-card purple">
+            <h3>Returns</h3>
+            <p id="count-history" style="font-size:1.8rem">0</p>
+        </div>
+        <div class="stat-card light-blue" style="background: linear-gradient(135deg, #2193b0, #6dd5ed); color: white;">
+            <h3>Available Now</h3>
+            <p id="count-available" style="font-size:1.8rem">0</p>
+        </div>
+    </div>
+<frame>
+<footer>
+    <p>&copy; Final Project , Batch-23-26</p>
+    <p>Designed & Developed by <a href="https://www.instagram.com/awais_raza.4?igsh=aXd5eXBxeBlsNXBua"
+     style="text-decoration: none; color: blue;">Beldar Awais Raza</a></p>
+</footer>
+</frame>
+</section>
+  <section id="students" class="page-view" style="display:none;">
+            <div class="glass-card">
+                <h3>Register Student</h3>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:10px;">
+                    <input type="text" id="s-name" placeholder="Full Name">
+                    <input type="text" id="s-enroll" placeholder="Enrollment No">
+                    <select id="s-dept-reg">
+                        <option value="COMPUTER ENG">COMPUTER ENG</option>
+                        <option value="CIVIL ENG">CIVIL ENG</option>
+                        <option value="MECH ENG">MECH ENG</option>
+                        <option value="ELECTRICAL ENG">ELECTRICAL ENG</option>
+                    </select>
+                    <select id="s-year-reg">
+                        <option value="First Year">First Year (FY)</option>
+                        <option value="Second Year">Second Year (SY)</option>
+                        <option value="Third Year">Third Year (TY)</option>
+                    </select>
+                    <input type="text" id="s-phone" placeholder="WhatsApp Number">
+                    <button class="primary-btn" onclick="addStudent()">Add Student</button>
+                </div>
+            </div>
+
+            <div class="dept-layout">
+                <div class="dept-sidebar">
+                    <h4 style="margin-bottom:15px; color:var(--muted)">Departments</h4>
+                    <button class="dept-side-btn active" onclick="switchDept('COMPUTER ENG', this)">💻 COMPUTER ENG</button>
+                    <button class="dept-side-btn" onclick="switchDept('CIVIL ENG', this)">🏗️ CIVIL ENG</button>
+                    <button class="dept-side-btn" onclick="switchDept('MECH ENG', this)">⚙️ MECH ENG</button>
+                    <button class="dept-side-btn" onclick="switchDept('ELECTRICAL ENG', this)">⚡ ELECTRICAL ENG</button>
+                </div>
+
+                <div class="content-frame">
+                    <div class="year-tabs">
+                        <button class="year-btn active" onclick="switchYear('First Year', this)">First Year (FY)</button>
+                        <button class="year-btn" onclick="switchYear('Second Year', this)">Second Year (SY)</button>
+                        <button class="year-btn" onclick="switchYear('Third Year', this)">Third Year (TY)</button>
+                    </div>
+                    
+                    <h2 id="view-title" style="margin:0 0 15px 0; color:var(--primary); font-size:1.2rem;">COMPUTER ENG - First Year</h2>
+                    
+                    <div class="scroll-area">
+                        <table>
+                            <thead><tr><th>Enrollment</th><th>Name</th><th>Phone</th><th>Action</th></tr></thead>
+                            <tbody id="student-list-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="inventory" class="page-view" style="display:none;">
+            <div class="glass-card">
+                <h3>Book Inventory</h3>
+                <div style="display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap:10px;">
+                    <input type="text" id="b-title" placeholder="Book Title">
+                    <input type="text" id="b-id" placeholder="Book Code">
+                    <select id="b-dept">
+                        <option value="Computer">Computer</option>
+                        <option value="Civil">Civil</option>
+                        <option value="Mechanical">Mechanical</option>
+                        <option value="Electrical">Electrical</option>
+                    </select>
+                    <button class="primary-btn" onclick="addBook()">Add Book</button>
+                </div>
+                <table>
+                    <thead><tr><th>Code</th><th>Title</th><th>Dept</th><th>Status</th><th>Del</th></tr></thead>
+                    <tbody id="b-list"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="transactions" class="page-view" style="display:none;">
+            <div style="display:grid; grid-template-columns: 1fr 2fr; gap:20px;">
+                <div class="glass-card">
+                    <h3>Issue Book</h3>
+                    <input type="text" id="i-enroll" placeholder="Enrollment No" oninput="liveCheck()">
+                    <div id="live-s" style="font-size:0.8rem; color:var(--primary); margin-bottom:5px;"></div>
+                    <input type="text" id="i-book" placeholder="Book Code" oninput="liveCheck()">
+                    <div id="live-b" style="font-size:0.8rem; color:var(--primary); margin-bottom:5px;"></div>
+                    <input type="date" id="i-date">
+                    <input type="date" id="i-due">
+                    <button class="primary-btn" onclick="issueBook()">Issue Now</button>
+                </div>
+                <div class="glass-card">
+                    <h3>Pending Returns</h3>
+                    <table><thead><tr><th>Student</th><th>Book</th><th>Due</th><th>Action</th></tr></thead><tbody id="active-issues"></tbody></table>
+                </div>
+            </div>
+        </section>
+
+        <section id="history-section" class="page-view" style="display:none;">
+            <button class="primary-btn" onclick="generateReport()" style="width:auto; margin-bottom:10px;">Download Report</button>
+            <div id="pdf-area" class="glass-card" style="background:white; color:black;">
+                <h2 style="text-align:center;">LIBRARY LOG</h2>
+                <table id="history-table">
+                    <thead><tr><th>Enroll</th><th>Student</th><th>Book</th><th>Date</th></tr></thead>
+                    <tbody id="history-list"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
